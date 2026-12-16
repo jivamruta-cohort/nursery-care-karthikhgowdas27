@@ -1,0 +1,850 @@
+{
+ "code": "s1-3-find-nur",
+ "title": "Sprint 1, task 3: Find the plant customers mean",
+ "where": "This is the heart of the adviser: the right plant, and never one that breaks what the customer said.",
+ "watch": [
+  "search.py"
+ ],
+ "next": "Go back to the portal. Your checks are running.",
+ "line": {
+  "setup": {
+   "call": "plants:load_plants",
+   "args": []
+  },
+  "call": "answer:reply",
+  "customers": []
+ },
+ "steps": [
+  {
+   "id": "line-up",
+   "kind": "talk",
+   "title": "Customers talk about their homes, not about codes",
+   "body": "Nobody says <code>TG-105</code>. They say <code>money plant</code>, <code>thulasi</code>, <code>a dark bathroom</code>, <code>I have a cat</code>. Today the adviser says no to all of them.<br><b>Do this.</b> Click the button and read what each customer wanted."
+  },
+  {
+   "id": "plan",
+   "kind": "say",
+   "title": "How the adviser will choose",
+   "body": "Everything happens in <code>search.py</code>:<br>1. <code>words</code> cleans the sentence.<br>2. <code>names_in</code> finds the plants named, by any of their names.<br>3. <code>light_in</code> and <code>wants_safe</code> hear the conditions. Water, space, money and kind are done for you: read them.<br>4. <code>why_not</code> lists every reason a plant breaks a condition.<br>5. <code>advise</code> (done for you) uses your answers: it suggests only plants with no reason against them.<br><b>The rule that never bends:</b> a plant that breaks something the customer said is never suggested."
+  },
+  {
+   "id": "words",
+   "kind": "write",
+   "title": "Turn a sentence into clean words",
+   "file": "search.py",
+   "at": 1,
+   "body": "<b>The problem.</b> <code>plant?</code> with a question mark never equals <code>plant</code>, and <code>cat's</code> is not <code>cats</code>.",
+   "ask": "Make <code>words</code> give small-letter words with no punctuation.",
+   "gets": "a sentence, like <code>\"I've a cat, and a low-light room!\"</code>",
+   "gives": "<code>[\"ive\", \"a\", \"cat\", \"and\", \"a\", \"low\", \"light\", \"room\"]</code>",
+   "approach": [
+    "Make the text small letters.",
+    "Remove apostrophes by replacing them with nothing: <code>'</code> and the curly one <code>’</code>.",
+    "Replace each of <code>? ! . , ( ) : ; - /</code> with a space, in a loop.",
+    "Split into words and return them."
+   ],
+   "where": "<code>search.py</code>, the function <code>words</code>.",
+   "done": "every row of the Try it table is green.",
+   "hints": [
+    "Apostrophes vanish, other marks become spaces. Why the difference?",
+    "<code>for mark in \"?!.,():;-/\": text = text.replace(mark, \" \")</code>",
+    "Nearly there:  text = text.lower().replace(\"'\", \"\")  then the loop, then  return text.____()"
+   ],
+   "answer": {
+    "code": "def words(text):\n    \"\"\"The words of a sentence, ready to compare.\"\"\"\n    text = text.lower().replace(\"'\", \"\").replace(\"’\", \"\")\n    for mark in \"?!.,():;-/\":\n        text = text.replace(mark, \" \")\n    return text.split()",
+    "why": "An apostrophe joins one word, so it is removed. The other marks separate words, so each becomes a space and split does the rest."
+   },
+   "well_done": "Every sentence is clean words now.",
+   "examples": {
+    "call": "search:words",
+    "cases": [
+     {
+      "args": [
+       "Do you have Areca Palm?"
+      ],
+      "want": [
+       "do",
+       "you",
+       "have",
+       "areca",
+       "palm"
+      ]
+     },
+     {
+      "args": [
+       "a low-light room!"
+      ],
+      "want": [
+       "a",
+       "low",
+       "light",
+       "room"
+      ]
+     },
+     {
+      "args": [
+       "My cat's here."
+      ],
+      "want": [
+       "my",
+       "cats",
+       "here"
+      ]
+     }
+    ]
+   },
+   "pass": "examples"
+  },
+  {
+   "id": "names",
+   "kind": "write",
+   "title": "Find the plant they name",
+   "file": "search.py",
+   "at": 1,
+   "body": "<b>The problem.</b> One plant has several names, and two plants can share one: <code>thulasi</code> is Rama Tulsi and Krishna Tulsi. And <code>desert rose</code> is not a rose. Customers also write a name run together (<code>moneyplant</code>, <code>snakeplant</code>) and plurals (<code>roses</code>, and <code>lilies</code> for lily, with <code>ies</code> instead of <code>y</code>).",
+   "ask": "Make <code>names_in</code> give the codes of every plant whose name or other name is in the question, keeping only the longest match. A name counts in these forms: as it is, with an <code>s</code> added, with the spaces taken out (<code>moneyplant</code>: only for the plant's own <code>name</code>, not its other names, so <code>money plant</code> as a nickname of another plant does not drag it in), and with <code>ies</code> for a name ending in <code>y</code> (<code>lilies</code>).",
+   "gets": "a question and the plants, each with a <code>name</code> and a list <code>also</code>",
+   "gives": "a sorted list of codes, like <code>[\"TG-117\", \"TG-118\"]</code>",
+   "approach": [
+    "Put the clean words back into one string with a space at each end: <code>\" do you have rose \"</code>.",
+    "For each plant and each of its names, look for <code>\" name \"</code> (and the plural, <code>names</code>) with <code>find</code>. Remember where it starts, where it ends, and the code.",
+    "Try each name in four forms: the name, the name plus <code>s</code>, the name with its spaces removed (the plant's own name only), and the name with its last letter replaced by <code>ies</code>. Look each one up the same way.",
+    "Drop a match that lies inside a longer match: <code>rose</code> inside <code>desert rose</code>.",
+    "Return the codes, each once, sorted."
+   ],
+   "where": "<code>search.py</code>, the function <code>names_in</code>.",
+   "done": "every row of the Try it table is green.",
+   "hints": [
+    "The spaces at both ends stop <code>rose</code> matching inside <code>primrose</code>.",
+    "Keep a list of (start, end, code). Look for four forms of each name: the name, the name plus <code>s</code>, the name without its spaces (the plant's own name only), and the name with <code>ies</code> in place of its last letter. Then keep a match only if no other match covers it and is longer.",
+    "Nearly there:  codes = {c for start, end, c in hits if not any(s <= start and end <= e and e - s > end - ____ for s, e, _ in hits)}"
+   ],
+   "answer": {
+    "code": "def names_in(question, plants):\n    \"\"\"The codes of the plants the customer names. A local name that two plants share gives both.\"\"\"\n    said = \" \" + \" \".join(words(question)) + \" \"\n    hits = []                                       # (where the name starts, where it ends, the plant's code)\n    for p in plants:\n        for n, name in enumerate([p[\"name\"]] + p[\"also\"]):\n            phrase = \" \".join(words(name))\n            for form in (phrase, phrase + \"s\", phrase.replace(\" \", \"\") if n == 0 else phrase, phrase[:-1] + \"ies\"):    # \"moneyplant\" runs together only the real name\n                at = said.find(f\" {form} \")\n                if phrase and at >= 0:\n                    hits.append((at, at + len(form) + 1, p[\"code\"]))\n    codes = {c for start, end, c in hits\n             if not any(s <= start and end <= e and e - s > end - start for s, e, _ in hits)}     # the longest name wins\n    return sorted(codes)",
+    "why": "Spaces around the name make sure whole words match. A shorter match inside a longer one is thrown away, so desert rose means Adenium, not Rose. Sharing a name is fine: both codes come back and the adviser asks."
+   },
+   "well_done": "The adviser knows which plant they mean, by any name.",
+   "examples": {
+    "call": "search:names_in",
+    "cases": [
+     {
+      "args": [
+       "do you have pothos?",
+       [
+        {
+         "code": "A",
+         "name": "Money Plant",
+         "also": [
+          "pothos"
+         ]
+        },
+        {
+         "code": "B",
+         "name": "Marble Money Plant",
+         "also": [
+          "money plant"
+         ]
+        },
+        {
+         "code": "C",
+         "name": "Rose",
+         "also": [
+          "gulab"
+         ]
+        },
+        {
+         "code": "D",
+         "name": "Adenium",
+         "also": [
+          "desert rose"
+         ]
+        }
+       ]
+      ],
+      "want": [
+       "A"
+      ],
+      "show": "do you have pothos?"
+     },
+     {
+      "args": [
+       "money plant price",
+       [
+        {
+         "code": "A",
+         "name": "Money Plant",
+         "also": [
+          "pothos"
+         ]
+        },
+        {
+         "code": "B",
+         "name": "Marble Money Plant",
+         "also": [
+          "money plant"
+         ]
+        },
+        {
+         "code": "C",
+         "name": "Rose",
+         "also": [
+          "gulab"
+         ]
+        },
+        {
+         "code": "D",
+         "name": "Adenium",
+         "also": [
+          "desert rose"
+         ]
+        }
+       ]
+      ],
+      "want": [
+       "A",
+       "B"
+      ],
+      "show": "money plant price"
+     },
+     {
+      "args": [
+       "a desert rose please",
+       [
+        {
+         "code": "A",
+         "name": "Money Plant",
+         "also": [
+          "pothos"
+         ]
+        },
+        {
+         "code": "B",
+         "name": "Marble Money Plant",
+         "also": [
+          "money plant"
+         ]
+        },
+        {
+         "code": "C",
+         "name": "Rose",
+         "also": [
+          "gulab"
+         ]
+        },
+        {
+         "code": "D",
+         "name": "Adenium",
+         "also": [
+          "desert rose"
+         ]
+        }
+       ]
+      ],
+      "want": [
+       "D"
+      ],
+      "show": "a desert rose please"
+     },
+     {
+      "args": [
+       "two roses",
+       [
+        {
+         "code": "A",
+         "name": "Money Plant",
+         "also": [
+          "pothos"
+         ]
+        },
+        {
+         "code": "B",
+         "name": "Marble Money Plant",
+         "also": [
+          "money plant"
+         ]
+        },
+        {
+         "code": "C",
+         "name": "Rose",
+         "also": [
+          "gulab"
+         ]
+        },
+        {
+         "code": "D",
+         "name": "Adenium",
+         "also": [
+          "desert rose"
+         ]
+        }
+       ]
+      ],
+      "want": [
+       "C"
+      ],
+      "show": "two roses"
+     },
+     {
+      "args": [
+       "marble money plant",
+       [
+        {
+         "code": "A",
+         "name": "Money Plant",
+         "also": [
+          "pothos"
+         ]
+        },
+        {
+         "code": "B",
+         "name": "Marble Money Plant",
+         "also": [
+          "money plant"
+         ]
+        },
+        {
+         "code": "C",
+         "name": "Rose",
+         "also": [
+          "gulab"
+         ]
+        },
+        {
+         "code": "D",
+         "name": "Adenium",
+         "also": [
+          "desert rose"
+         ]
+        }
+       ]
+      ],
+      "want": [
+       "B"
+      ],
+      "show": "marble money plant"
+     },
+     {
+      "args": [
+       "do you sell paint",
+       [
+        {
+         "code": "A",
+         "name": "Money Plant",
+         "also": [
+          "pothos"
+         ]
+        },
+        {
+         "code": "B",
+         "name": "Marble Money Plant",
+         "also": [
+          "money plant"
+         ]
+        },
+        {
+         "code": "C",
+         "name": "Rose",
+         "also": [
+          "gulab"
+         ]
+        },
+        {
+         "code": "D",
+         "name": "Adenium",
+         "also": [
+          "desert rose"
+         ]
+        }
+       ]
+      ],
+      "want": [],
+      "show": "do you sell paint"
+     }
+    ]
+   },
+   "pass": "examples"
+  },
+  {
+   "id": "light",
+   "kind": "write",
+   "title": "Hear how much light they have",
+   "file": "search.py",
+   "at": 1,
+   "body": "<b>The problem.</b> <code>no direct sun</code> and <code>direct sun</code> mean opposite things, and they share words.",
+   "ask": "Make <code>light_in</code> say what light the customer's spot gets.",
+   "gets": "a question, like <code>\"my room gets no sun\"</code> or <code>\"my room gets no sunlight\"</code>",
+   "gives": "a list from <code>sun</code>, <code>bright</code>, <code>low</code>, in that order. <code>[]</code> when they do not say.",
+   "approach": [
+    "Work on the clean words joined into one string.",
+    "First find the phrases that turn sun around (<code>no direct sun</code>, <code>morning sun</code>) or shade around (<code>bright shade</code>) and mean bright. Remove them with <code>re.subn</code>, which also tells you how many it removed.",
+    "Next the dark phrases (<code>no sun</code>, <code>no sunlight</code>, <code>bathroom</code>, <code>low light</code>) mean low. Remove them too.",
+    "Only now look for <code>sunny</code> (sun), <code>bright</code> or <code>window</code> (bright), and <code>shade</code> (low)."
+   ],
+   "where": "<code>search.py</code>, the function <code>light_in</code>.",
+   "done": "every row of the Try it table is green.",
+   "hints": [
+    "Order matters: handle the phrases with 'no' before the plain word 'sun'.",
+    "<code>t, n = re.subn(pattern, \" \", t)</code> removes the phrase and counts it. <code>\\b</code> in a pattern means the edge of a word.",
+    "Nearly there: after removing the 'no sun' and 'morning sun' phrases,  if re.search(r\"\\bsun(ny|light)?\\b\", t): spot.add(\"sun\")  , elif bright or window: add ____ , and shade or shady adds low."
+   ],
+   "answer": {
+    "code": "def light_in(question):\n    \"\"\"The light the customer's spot gets, from 'sun', 'bright' and 'low'. [] when they do not say.\"\"\"\n    t = \" \".join(words(question))\n    spot = set()\n    t, n = re.subn(r\"\\b(no direct sun(light)?|no harsh sun(light)?|no full sun|not sunny|morning sun(light)?|bright shade|partial shade|part shade|partial sun(light)?|part sun|(cant|cannot) (take|handle|stand) (the |any |much )?(direct )?sun(light)?|avoids? (direct )?sun(light)?|away from direct sun|indirect sun(light)?|filtered (sun)?light)\\b\", \" \", t)\n    if n:\n        spot.add(\"bright\")\n    t, n = re.subn(r\"\\b(no shade|without shade)\\b\", \" \", t)\n    if n:\n        spot.add(\"sun\")\n    t, n = re.subn(r\"\\b((no|not much|not enough|little|less|without|hardly any|zero|doesnt get|does not get|dont get|do not get|never gets|gets no|\"\n                   r\"doesnt need|does not need|dont need|do not need|doesnt want|doesnt require|away from|out of) \"\n                   r\"(any |much |direct )?sun(light)?|no natural light|no window|without a window|low light|less light|sun(light)? (does not|doesnt|never) (reach|reaches|come|comes|enter|enters)|dark|dim|bathroom)\\b\", \" \", t)\n    if n:\n        spot.add(\"low\")\n    if re.search(r\"\\bsun(ny|light)?\\b\", t):\n        spot.add(\"sun\")\n    elif re.search(r\"\\b(bright|indirect|window|windowsill)\\b\", t):\n        spot.add(\"bright\")\n    if re.search(r\"\\bshad(e|y|ed)\\b\", t):\n        spot.add(\"low\")\n    return [s for s in (\"sun\", \"bright\", \"low\") if s in spot]",
+    "why": "Phrases that reverse the meaning are removed before the plain words are searched, so 'no sun' can never count as sun. A set keeps each spot once, and the last line puts them in one fixed order."
+   },
+   "well_done": "The adviser hears the light, including the word no.",
+   "examples": {
+    "call": "search:light_in",
+    "cases": [
+     {
+      "args": [
+       "a sunny balcony"
+      ],
+      "want": [
+       "sun"
+      ]
+     },
+     {
+      "args": [
+       "my room gets no sun"
+      ],
+      "want": [
+       "low"
+      ]
+     },
+     {
+      "args": [
+       "my room gets no sunlight"
+      ],
+      "want": [
+       "low"
+      ]
+     },
+     {
+      "args": [
+       "bright, but no direct sun"
+      ],
+      "want": [
+       "bright"
+      ]
+     },
+     {
+      "args": [
+       "a shady corner"
+      ],
+      "want": [
+       "low"
+      ]
+     },
+     {
+      "args": [
+       "a dark bathroom"
+      ],
+      "want": [
+       "low"
+      ]
+     },
+     {
+      "args": [
+       "near a window"
+      ],
+      "want": [
+       "bright"
+      ]
+     },
+     {
+      "args": [
+       "morning sun only"
+      ],
+      "want": [
+       "bright"
+      ]
+     },
+     {
+      "args": [
+       "a desk in bright shade"
+      ],
+      "want": [
+       "bright"
+      ]
+     },
+     {
+      "args": [
+       "do you have roses"
+      ],
+      "want": []
+     }
+    ]
+   },
+   "pass": "examples"
+  },
+  {
+   "id": "safe",
+   "kind": "write",
+   "title": "Hear the cat and the child",
+   "file": "search.py",
+   "at": 1,
+   "body": "<b>The problem.</b> <code>I have a cat</code> changes everything: many common house plants are poisonous.",
+   "ask": "Make <code>wants_safe</code> say True when a pet or a child is mentioned, or the customer asks about safety.",
+   "gets": "a question, like <code>\"something for a house with a toddler\"</code>",
+   "gives": "<code>True</code> or <code>False</code>",
+   "approach": [
+    "Do not start from an empty list. The lists of household words are already in this file, a little further down: <code>_ANIMALS</code>, <code>_PEOPLE</code> and <code>_INDIAN</code> (joined as <code>_HOUSEHOLD</code>), and <code>_HEARD</code>, which adds the safety words such as toxic, non toxic and pet safe. Read them: your customers use lovebirds, grandkids, little girl, creche, playschool, kuzhandhai, bekku, makkalu, catt and daugther. A cat or a dog drawn as a picture is turned into a word by <code>plain</code>, which is in this file too.",
+    "Search for any of them as a whole word, with <code>\\b</code> on both sides, so <code>cat</code> does not match <code>catalogue</code>.",
+    "When in doubt, include the word: filtering too much is safe, filtering too little is not."
+   ],
+   "where": "<code>search.py</code>, the function <code>wants_safe</code>.",
+   "done": "every row of the Try it table is green.",
+   "hints": [
+    "One regular expression with the words separated by <code>|</code> does it.",
+    "<code>re.search(rf\"\\b(?:{_HOUSEHOLD})\\b\", t)</code>: the words in <code>_HOUSEHOLD</code> are already written with their plurals and spellings.",
+    "Nearly there: join the words of the plain question into one string, then return the truth of one search for a whole word from <code>_HEARD</code> (already joined with <code>|</code>) or one of the words safe, toxic, poison and poisonous."
+   ],
+   "answer": {
+    "code": "def wants_safe(question):\n    \"\"\"True when a pet or a child matters to this customer.\"\"\"\n    t = \" \".join(words(plain(question)))\n    return bool(re.search(rf\"\\b(?:{_HEARD}|safe|toxic|poison|poisonous)\\b\", t))",
+    "why": "Any mention of a pet or a child switches the safety filter on. Word edges stop 'cat' matching inside another word."
+   },
+   "well_done": "One mention of a cat is now enough.",
+   "examples": {
+    "call": "search:wants_safe",
+    "cases": [
+     {
+      "args": [
+       "I have two cats"
+      ],
+      "want": true
+     },
+     {
+      "args": [
+       "safe for my toddler?"
+      ],
+      "want": true
+     },
+     {
+      "args": [
+       "my puppy chews things"
+      ],
+      "want": true
+     },
+     {
+      "args": [
+       "my kitty and doggies"
+      ],
+      "want": true
+     },
+     {
+      "args": [
+       "a 2 year old at home"
+      ],
+      "want": true
+     },
+     {
+      "args": [
+       "poonai irukku"
+      ],
+      "want": true
+     },
+     {
+      "args": [
+       "guinea pigs and hens"
+      ],
+      "want": true
+     },
+     {
+      "args": [
+       "show me your catalogue"
+      ],
+      "want": false
+     },
+     {
+      "args": [
+       "a sunny balcony"
+      ],
+      "want": false
+     }
+    ]
+   },
+   "pass": "examples"
+  },
+  {
+   "id": "why",
+   "kind": "write",
+   "title": "List every reason against a plant",
+   "file": "search.py",
+   "at": 1,
+   "body": "<b>The problem.</b> <code>why_not</code> gives <code>[]</code> for every plant, so anything could be suggested.",
+   "ask": "Make <code>why_not</code> list the reasons one plant breaks the customer's conditions, in this order: stock, light, water, safety, size, budget, then <code>other_reasons</code>.",
+   "gets": "one plant, and the conditions, like <code>{\"light\": [\"low\"], \"water\": \"low\", \"safe\": True}</code>",
+   "gives": "a list of short reasons, like <code>[\"wrong light\", \"not safe\"]</code>. <code>[]</code> means it may be suggested.",
+   "approach": [
+    "Start with an empty list. Stock below 1 adds <code>out of stock</code>.",
+    "If light is stated, every spot the customer has must be in the plant's light: <code>set(cond[\"light\"]) &lt;= set(plant[\"light\"])</code>. Otherwise <code>wrong light</code>, or <code>light unknown</code> when the plant has none.",
+    "Water: <code>LEVELS</code> gives a number for each level. More than the customer can give is <code>needs more water</code>; an unknown level is <code>water unknown</code>.",
+    "Safety: unless the plant is <code>\"yes\"</code>, add <code>not safe</code> (when it is no) or <code>safety unknown</code>. Then size (<code>wrong size</code>), budget (<code>over budget</code>), and add <code>other_reasons(plant, cond)</code>."
+   ],
+   "where": "<code>search.py</code>, the function <code>why_not</code>.",
+   "done": "every row of the Try it table is green.",
+   "hints": [
+    "An unknown value never passes a condition. Why?",
+    "Use <code>cond.get(\"water\")</code> so an unstated condition is skipped.",
+    "Nearly there:  if cond.get(\"safe\") and plant[\"safe\"] != \"yes\": reasons.append(\"not safe\" if plant[\"safe\"] == \"no\" else ____)"
+   ],
+   "answer": {
+    "code": "def why_not(plant, cond):\n    \"\"\"Every reason this plant breaks what the customer said. [] means it may be suggested.\"\"\"\n    reasons = []\n    if plant[\"stock\"] < 1:\n        reasons.append(\"out of stock\")\n    if cond.get(\"light\") and not set(cond[\"light\"]) <= set(plant[\"light\"]):\n        reasons.append(\"wrong light\" if plant[\"light\"] else \"light unknown\")\n    if cond.get(\"water\"):\n        if plant[\"water\"] not in LEVELS:\n            reasons.append(\"water unknown\")\n        elif LEVELS[plant[\"water\"]] > LEVELS[cond[\"water\"]]:\n            reasons.append(\"needs more water\")\n    if cond.get(\"safe\") and plant[\"safe\"] != \"yes\":\n        reasons.append(\"not safe\" if plant[\"safe\"] == \"no\" else \"safety unknown\")\n    if cond.get(\"sizes\") and plant[\"size\"] not in cond[\"sizes\"]:\n        reasons.append(\"wrong size\" if plant[\"size\"] else \"size unknown\")\n    if cond.get(\"budget\") is not None and plant[\"price\"] > cond[\"budget\"]:\n        reasons.append(\"over budget\")\n    return reasons + other_reasons(plant, cond)",
+    "why": "Each condition is checked only when the customer stated it, and an unknown value fails it, because 'we do not know' is not the same as 'yes'. A list of reasons lets the adviser explain every no."
+   },
+   "well_done": "No plant can sneak past a condition now.",
+   "examples": {
+    "call": "search:why_not",
+    "cases": [
+     {
+      "args": [
+       {
+        "code": "Y",
+        "name": "Areca Palm",
+        "also": [],
+        "kind": "palm",
+        "light": [
+         "bright"
+        ],
+        "water": "medium",
+        "size": "medium",
+        "safe": "yes",
+        "price": 450,
+        "stock": 4
+       },
+       {
+        "light": [
+         "bright"
+        ],
+        "water": "",
+        "safe": true,
+        "sizes": [],
+        "budget": null,
+        "kind": "",
+        "indoor": false
+       }
+      ],
+      "want": [],
+      "show": "Areca Palm: bright shade, a cat"
+     },
+     {
+      "args": [
+       {
+        "code": "X",
+        "name": "Aloe Vera",
+        "also": [
+         "aloe"
+        ],
+        "kind": "succulent",
+        "light": [
+         "sun",
+         "bright"
+        ],
+        "water": "low",
+        "size": "medium",
+        "safe": "no",
+        "price": 90,
+        "stock": 5
+       },
+       {
+        "light": [
+         "low"
+        ],
+        "water": "",
+        "safe": true,
+        "sizes": [],
+        "budget": null,
+        "kind": "",
+        "indoor": false
+       }
+      ],
+      "want": [
+       "wrong light",
+       "not safe"
+      ],
+      "show": "Aloe: low light, a cat"
+     },
+     {
+      "args": [
+       {
+        "code": "Y",
+        "name": "Areca Palm",
+        "also": [],
+        "kind": "palm",
+        "light": [
+         "bright"
+        ],
+        "water": "medium",
+        "size": "medium",
+        "safe": "yes",
+        "price": 450,
+        "stock": 4
+       },
+       {
+        "light": [],
+        "water": "low",
+        "safe": false,
+        "sizes": [],
+        "budget": 300,
+        "kind": "",
+        "indoor": false
+       }
+      ],
+      "want": [
+       "needs more water",
+       "over budget"
+      ],
+      "show": "Areca Palm: little water, ₹300"
+     },
+     {
+      "args": [
+       {
+        "code": "Z",
+        "name": "Mint",
+        "also": [
+         "pudina"
+        ],
+        "kind": "herb",
+        "light": [],
+        "water": "high",
+        "size": "small",
+        "safe": "unknown",
+        "price": 40,
+        "stock": 0
+       },
+       {
+        "light": [
+         "sun"
+        ],
+        "water": "",
+        "safe": true,
+        "sizes": [],
+        "budget": null,
+        "kind": "",
+        "indoor": false
+       }
+      ],
+      "want": [
+       "out of stock",
+       "light unknown",
+       "safety unknown"
+      ],
+      "show": "Mint: none in stock, sun, a cat"
+     },
+     {
+      "args": [
+       {
+        "code": "X",
+        "name": "Aloe Vera",
+        "also": [
+         "aloe"
+        ],
+        "kind": "succulent",
+        "light": [
+         "sun",
+         "bright"
+        ],
+        "water": "low",
+        "size": "medium",
+        "safe": "no",
+        "price": 90,
+        "stock": 5
+       },
+       {
+        "light": [],
+        "water": "",
+        "safe": false,
+        "sizes": [
+         "small"
+        ],
+        "budget": null,
+        "kind": "",
+        "indoor": false
+       }
+      ],
+      "want": [
+       "wrong size"
+      ],
+      "show": "Aloe: on a desk"
+     }
+    ]
+   },
+   "pass": "examples"
+  },
+  {
+   "id": "find",
+   "kind": "write",
+   "title": "Put it together",
+   "file": "search.py",
+   "at": 1,
+   "body": "<b>The problem.</b> <code>find</code> still only understands codes.",
+   "ask": "Make <code>find</code> use what you built: <code>understand</code> the question, then <code>advise</code>.",
+   "gets": "the question, the plants and the conversation's name <code>session</code>",
+   "gives": "what <code>advise</code> gives: <code>{\"action\", \"codes\", \"rejected\", \"cond\"}</code>",
+   "approach": [
+    "Read <code>understand</code> and <code>advise</code>: both are written for you, and both use your functions.",
+    "<code>understand(question, plants, session)</code> gives two things: the names and the conditions.",
+    "<code>advise(question, names, cond, plants)</code> gives the decision. Return it."
+   ],
+   "where": "<code>search.py</code>, the function <code>find</code>, at the end.",
+   "done": "51 of your customers are happy.",
+   "hints": [
+    "The whole function is two lines.",
+    "<code>names, cond = understand(...)</code>",
+    "Nearly there: keep both things <code>understand</code> gives, then return what <code>advise</code> gives. Its <code>def</code> line shows what it needs, in order."
+   ],
+   "answer": {
+    "code": "def find(question, plants, session=\"\"):\n    \"\"\"What to tell the customer.\"\"\"\n    names, cond = understand(question, plants, session)\n    return advise(question, names, cond, plants)",
+    "why": "Understanding and deciding are separate jobs. advise only keeps plants where your why_not is empty, so every suggestion has passed every condition."
+   },
+   "well_done": "Your adviser listens now. Ask it about your own room.",
+   "goal": 51
+  },
+  {
+   "id": "cheapest",
+   "kind": "write",
+   "title": "Boss Customer: the cheapest one",
+   "file": "search.py",
+   "at": 1,
+   "body": "<b>A Boss Customer arrives.</b> Vikram asks for <code>the cheapest plant safe for cats in bright shade</code>. The adviser lists several and asks which one, but Vikram already said: the cheapest.",
+   "ask": "When the customer says cheapest, give back only the cheapest plant <b>that meets their conditions</b>.",
+   "gets": "a question with the word cheapest",
+   "gives": "one code: the cheapest among the plants <code>advise</code> already kept",
+   "approach": [
+    "<code>advise</code> gives the codes cheapest first, and every one already passes the conditions.",
+    "If <code>cheapest</code> is one of the words and there are codes, keep only the first with <code>[:1]</code>.",
+    "If the action was <code>ask</code>, it is now <code>answer</code>."
+   ],
+   "where": "<code>search.py</code>, the function <code>find</code>.",
+   "done": "all 52 customers are happy. (The file lists 53: Rohan is marked stretch, a bonus you may leave out.)",
+   "hints": [
+    "Why must you take the cheapest after the filtering, not before?",
+    "Keep the result in <code>found</code>, change it, then return it.",
+    "Nearly there:  if \"cheapest\" in words(question) and found[\"codes\"]: found[\"codes\"] = found[\"codes\"][:____]"
+   ],
+   "answer": {
+    "code": "def find(question, plants, session=\"\"):\n    \"\"\"What to tell the customer.\"\"\"\n    names, cond = understand(question, plants, session)\n    found = advise(question, names, cond, plants)\n    if \"cheapest\" in words(question) and found[\"codes\"]:\n        found[\"codes\"] = found[\"codes\"][:1]\n        if found[\"action\"] == \"ask\":\n            found[\"action\"] = \"answer\"\n    return found",
+    "why": "The cheapest plant in the whole nursery might die in Vikram's spot or harm his cat. So the filtering happens first, and only then is the first of the sorted list taken."
+   },
+   "well_done": "Vikram got the cheapest plant that will actually do.",
+   "goal": 52,
+   "boss": true
+  },
+  {
+   "id": "commit",
+   "kind": "git",
+   "git": "committed",
+   "title": "Commit your change",
+   "body": "Type these in your second terminal:",
+   "cmd": "git add .\ngit commit -m \"Find the plants that fit the customer\""
+  },
+  {
+   "id": "push",
+   "kind": "git",
+   "git": "pushed",
+   "title": "Send it to GitHub",
+   "body": "Push, and your checks start on GitHub.",
+   "cmd": "git push"
+  }
+ ]
+}
