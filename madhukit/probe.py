@@ -38,6 +38,17 @@ def _address_problem(url: str) -> str:
     return ""
 
 
+def _project(field: str, askmate: str) -> str:
+    """What .project.json in this folder says about the project. Without one, this is AskMate."""
+    import json
+    from pathlib import Path
+
+    try:
+        return str(json.loads(Path(".project.json").read_text(encoding="utf-8"))[field])
+    except (OSError, ValueError, KeyError, TypeError):
+        return askmate
+
+
 def check_live(url: str, timeout: float = LIVE_TIMEOUT) -> tuple[bool, str]:
     """(True, message) when an AskMate answers at this address. Madhu asks from the student's own laptop, never the portal."""
     import json
@@ -53,6 +64,6 @@ def check_live(url: str, timeout: float = LIVE_TIMEOUT) -> tuple[bool, str]:
     except (OSError, ValueError):
         return False, ("Your app did not answer. On Render, open your service and look at the Logs: the last red line says why. "
                        "If it says Deploy live, wait a minute and try again.")
-    if not isinstance(data, dict) or data.get("app") != "askmate":
-        return False, "Something answered, but it is not your AskMate. Check that you pasted your own app's address."
-    return True, f"Your AskMate is online at {url}. Anyone with this address can use it now."
+    if not isinstance(data, dict) or data.get("app") != _project("app", "askmate"):
+        return False, f"Something answered, but it is not your {_project('name', 'AskMate')}. Check that you pasted your own app's address."
+    return True, f"Your {_project('name', 'AskMate')} is online at {url}. Anyone with this address can use it now."

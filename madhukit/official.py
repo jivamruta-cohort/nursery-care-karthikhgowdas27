@@ -172,7 +172,7 @@ def run_tests(root: Path, timeout: float = TIMEOUT_S) -> dict:
     """{ran, passed, total, failed: [{test, why}]}. Never raises, whatever the student's code does."""
     if not (root / "tests").is_dir():
         return {"ran": False, "passed": 0, "total": 0, "failed": []}
-    env = {**os.environ, "ASKMATE_LLM": "fake", "PYTHONDONTWRITEBYTECODE": "1"}
+    env = {**os.environ, "ASKMATE_LLM": "fake", "APP_LLM": "fake", "PYTHONDONTWRITEBYTECODE": "1"}
     with tempfile.TemporaryDirectory() as tmp:
         xml = Path(tmp) / "result.xml"
         cmd = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", f"--junitxml={xml}", "tests"]

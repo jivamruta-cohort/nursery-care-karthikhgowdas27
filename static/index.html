@@ -3,25 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AskMate</title>
+<title>Plant adviser</title>
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 <main>
   <header>
-    <h1 id="name">AskMate</h1>
-    <p class="dim">Ask about HomeShine's toilets, wash basins, kitchen sinks and taps.</p>
+    <h1 id="name">Plant adviser</h1>
+    <p class="dim">Thulir Gardens. Tell me about your space, and I will say which plants can live there.</p>
   </header>
   <section id="chat" aria-live="polite">
-    <div class="msg bot">Hello! Try: <em>Do you have a rimless toilet?</em> or <em>18 by 14 wash basin</em>.</div>
+    <div class="msg bot">How much light does your spot get, how often can you water, and are there pets or children? Try: <em>Do you have TG-105?</em></div>
   </section>
   <div id="suggestions" class="suggestions"></div>
-  <p id="resting" class="note" hidden>Our AI helper is resting. Answers come straight from the product list.</p>
+  <p id="resting" class="note" hidden>Our AI helper is resting. Advice comes straight from the nursery's records.</p>
   <form id="ask">
     <label for="q" class="sr">Your question</label>
-    <input id="q" name="q" autocomplete="off" maxlength="500" placeholder="Type your question" required>
+    <input id="q" name="q" autocomplete="off" maxlength="500" placeholder="A shady balcony, and I have a cat" required>
     <button>Ask</button>
   </form>
+  <p id="emergency" class="note" role="note"><strong>If a person or an animal has eaten any plant, or got its sap in their eyes, call a doctor or vet now. Do not wait for this chat.</strong></p>
+  <p id="disclaimer" class="note">Practice data for a student project. Not veterinary or medical advice.</p>
 </main>
 <script src="/static/chat.js"></script>
 </body>

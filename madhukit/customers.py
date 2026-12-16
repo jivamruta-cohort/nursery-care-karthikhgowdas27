@@ -50,7 +50,7 @@ def run_child(root: Path, module: str, payload: dict, limit: int) -> dict:
                 "runpy.run_module(" + repr(module) + ",run_name='__main__')")
         # The built-in fake AI, always: a check must give the same answer every time, and must never spend the student's
         # free AI calls or need a key. AskMate reads ASKMATE_LLM before its .env file.
-        env = {**os.environ, "ASKMATE_LLM": "fake"}
+        env = {**os.environ, "ASKMATE_LLM": "fake", "APP_LLM": "fake"}      # APP_LLM: the same switch in the other projects
         try:
             subprocess.run([sys.executable, "-c", code], cwd=root, capture_output=True, text=True, timeout=limit, check=False, env=env)
         except subprocess.TimeoutExpired:
