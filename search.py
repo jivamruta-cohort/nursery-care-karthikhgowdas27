@@ -20,27 +20,88 @@ KINDS = {"flowering": r"flower(s|ing)?", "herb": r"herbs?", "climber": r"(climbe
 
 def words(text):
     """The words of a sentence, ready to compare."""
-    return text.lower().split()
+    text = text.lower().replace("'", "").replace("’", "")
+    for mark in "?!.,():;-/":
+        text = text.replace(mark, " ")
+    return text.split()
 
 
 def names_in(question, plants):
     """The codes of the plants the customer names. A local name that two plants share gives both."""
-    return []
+    text = " " + " ".join(words(question)) + " "
+    matches = []
+    for plant in plants:
+        own_name = " ".join(words(plant["name"]))
+        for other in [plant["name"]] + list(plant["also"]):
+            name = " ".join(words(other))
+            if not name:
+                continue
+            forms = {name, name + "s"}
+            if name.endswith("y"):
+                forms.add(name[:-1] + "ies")
+            if name == own_name:
+                forms.add(name.replace(" ", ""))
+            for form in forms:
+                start = text.find(" " + form + " ")
+                while start != -1:
+                    matches.append((start, start + len(form) + 2, plant["code"]))
+                    start = text.find(" " + form + " ", start + 1)
+    codes = set()
+    for start, end, code in matches:
+        inside = any(s <= start and end <= e and e - s > end - start for s, e, _ in matches)
+        if not inside:
+            codes.add(code)
+    return sorted(codes)
 
 
 def light_in(question):
     """The light the customer's spot gets, from 'sun', 'bright' and 'low'. [] when they do not say."""
-    return []
+    t = " ".join(words(question))
+    t, bright = re.subn(r"\b(no|not|without|avoid) (any )?(direct|full|harsh) (sun|sunlight|sunshine)\b|"
+                        r"\b(morning|indirect|filtered) (sun|sunlight|light)\b|"
+                        r"\b(bright|partial|semi|half) shade\b", " ", t)
+    t, dark = re.subn(r"\b(no|not much|not enough|without|little|less|hardly any|never gets|doesnt get|does not get|dont get) "
+                      r"(any |much |enough )?(natural )?(sun|sunlight|sunshine|light)\b|"
+                      r"\b(not|isnt) (very |so |too )?(sunny|bright)\b|"
+                      r"\b(low|dim) light\b|\b(dark|dim|bathrooms?)\b", " ", t)
+    spots = []
+    if re.search(r"\b(sun|sunny|sunlight|sunshine)\b", t):
+        spots.append("sun")
+    if bright or re.search(r"\b(bright|windows?)\b", t):
+        spots.append("bright")
+    if dark or re.search(r"\b(shade|shady|shaded)\b", t):
+        spots.append("low")
+    return spots
 
 
 def wants_safe(question):
     """True when a pet or a child matters to this customer."""
-    return False
+    t = " ".join(words(plain(question)))
+    return bool(re.search(rf"\b(?:{_HEARD}|safe|safety|safely|harm|harms|dangerous)\b", t))
 
 
 def why_not(plant, cond):
     """Every reason this plant breaks what the customer said. [] means it may be suggested."""
-    return []
+    reasons = []
+    if plant["stock"] < 1:
+        reasons.append("out of stock")
+    if cond.get("light"):
+        if not plant["light"]:
+            reasons.append("light unknown")
+        elif not set(cond["light"]) <= set(plant["light"]):
+            reasons.append("wrong light")
+    if cond.get("water"):
+        if plant["water"] not in LEVELS:
+            reasons.append("water unknown")
+        elif LEVELS[plant["water"]] > LEVELS[cond["water"]]:
+            reasons.append("needs more water")
+    if cond.get("safe") and plant["safe"] != "yes":
+        reasons.append("not safe" if plant["safe"] == "no" else "safety unknown")
+    if cond.get("sizes") and plant["size"] not in cond["sizes"]:
+        reasons.append("wrong size")
+    if cond.get("budget") is not None and plant["price"] > cond["budget"]:
+        reasons.append("over budget")
+    return reasons + other_reasons(plant, cond)
 
 
 # ---- the other things a customer can say: done for you, so read them ----
@@ -830,7 +891,12 @@ def decide(found):
 
 
 def find(question, plants, session=""):
-    """What to tell the customer. Right now: only exact plant codes."""
-    wanted = codes_in(question)
-    codes = [p["code"] for p in plants if p["code"] in wanted]
-    return {"action": decide(codes), "codes": codes, "rejected": {}, "cond": {}}
+    """What to tell the customer: understand the question, then decide what fits."""
+    names, cond = understand(question, plants, session)
+    found = advise(question, names, cond, plants)
+    if "cheapest" in words(question) and found["codes"]:
+        found["codes"] = found["codes"][:1]
+        if found["action"] == "ask":
+            found["action"] = "answer"
+    return found
+
