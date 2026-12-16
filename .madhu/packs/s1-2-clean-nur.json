@@ -1,0 +1,350 @@
+{
+ "code": "s1-2-clean-nur",
+ "title": "Sprint 1, task 2: One clean plant list",
+ "where": "Every suggestion comes from this list. A wrong light or a wrong 'safe' here is a dead plant or a sick cat.",
+ "watch": [
+  "plants.py"
+ ],
+ "next": "Go back to the portal. Your checks are running.",
+ "line": {
+  "setup": {
+   "call": "plants:load_plants",
+   "args": []
+  },
+  "call": "answer:reply",
+  "customers": []
+ },
+ "steps": [
+  {
+   "id": "line-up",
+   "kind": "talk",
+   "title": "Customers ask by the code on the pot",
+   "body": "Each pot carries a code, like <code>TG-105</code>. Today the adviser does not know a single plant's light, water or safety.<br><b>Do this.</b> Click the button. Each red row shows what a customer asked, what they wanted, and what the adviser said."
+  },
+  {
+   "id": "see-mess",
+   "kind": "say",
+   "title": "Look at the staff's list",
+   "body": "Open <code>data/plants_raw.csv</code>. It is the stock register, with care notes the staff typed their own way:<br>1. Light: <code>full sun</code>, <code>bright indirect, no direct sun</code>, <code>any light</code>.<br>2. Water: <code>daily</code>, <code>when topsoil is dry</code>, <code>once in 10 days</code>.<br>3. Pets: <code>safe</code>, <code>not pet safe</code>, <code>safe?</code>, <code>ask Meena</code>, or nothing at all.<br>4. One empty row, one plant typed twice, codes and prices written five ways.<br>Your job: turn each note into a few fixed words that code can compare. When a note does not clearly say, the answer is <b>unknown</b>, never a guess."
+  },
+  {
+   "id": "predict",
+   "kind": "predict",
+   "title": "Predict first",
+   "body": "What does Python print?<br><code>\"direct sun\" in \"bright shade, no direct sun\"</code>",
+   "options": [
+    "True",
+    "False",
+    "an error"
+   ],
+   "answer": "True",
+   "run": "print('direct sun' in 'bright shade, no direct sun')",
+   "explain": "The words are there, even though the note says NO direct sun. So take out the 'no ...' part before you look."
+  },
+  {
+   "id": "light",
+   "kind": "write",
+   "title": "Read the light notes",
+   "file": "plants.py",
+   "at": 1,
+   "body": "<b>The problem.</b> <code>clean_light</code> gives <code>[]</code> for every plant.",
+   "ask": "Make <code>clean_light</code> turn a staff note into the spots the plant does well in.",
+   "gets": "a note, like <code>\"bright indirect, no direct sun\"</code>",
+   "gives": "a list in this order, from <code>sun</code>, <code>bright</code>, <code>low</code>: here <code>[\"bright\"]</code>",
+   "approach": [
+    "Make the note tidy and small letters. Remove <code>no direct sun</code> and <code>no full sun</code> first, with <code>replace</code>.",
+    "<code>any light</code> means all three: return them straight away.",
+    "Add <code>sun</code> for <code>full sun</code>, <code>direct sun</code> or <code>sun lover</code>.",
+    "Add <code>bright</code> for <code>bright</code>, <code>morning sun</code> or <code>window</code>, and <code>low</code> for <code>low light</code>. Return the list."
+   ],
+   "where": "<code>plants.py</code>, the function <code>clean_light</code>.",
+   "done": "every row of the Try it table is green.",
+   "hints": [
+    "Three separate ifs, not elif: one note can name two spots.",
+    "Start an empty list, then <code>if \"full sun\" in t or ...: light.append(\"sun\")</code>. Do the same for the other two.",
+    "Nearly there:  t = tidy(note).lower().replace(\"no direct sun\", \"\")  , then  if \"bright\" in t or \"morning sun\" in t or \"window\" in t: light.append(____)"
+   ],
+   "answer": {
+    "code": "def clean_light(note):\n    \"\"\"Where the plant does well, as a list from 'sun', 'bright' (bright shade) and 'low' (low light). [] if unsaid.\"\"\"\n    t = tidy(note).lower().replace(\"no direct sun\", \"\").replace(\"no full sun\", \"\")\n    if \"any light\" in t:\n        return [\"sun\", \"bright\", \"low\"]\n    light = []\n    if \"full sun\" in t or \"direct sun\" in t or \"sun lover\" in t:\n        light.append(\"sun\")\n    if \"bright\" in t or \"morning sun\" in t or \"window\" in t:\n        light.append(\"bright\")\n    if \"low light\" in t:\n        light.append(\"low\")\n    return light",
+    "why": "The 'no direct sun' words are removed first, so they cannot count as sun. Each if adds one spot, so 'full sun or bright shade' gives two. A note that says nothing gives an empty list, and an empty list never passes a light condition later."
+   },
+   "well_done": "The adviser knows where each plant can live.",
+   "examples": {
+    "call": "plants:clean_light",
+    "cases": [
+     {
+      "args": [
+       "full sun"
+      ],
+      "want": [
+       "sun"
+      ]
+     },
+     {
+      "args": [
+       "bright indirect, no direct sun"
+      ],
+      "want": [
+       "bright"
+      ]
+     },
+     {
+      "args": [
+       "sun lover, bright shade also fine"
+      ],
+      "want": [
+       "sun",
+       "bright"
+      ]
+     },
+     {
+      "args": [
+       "bright room, low light ok"
+      ],
+      "want": [
+       "bright",
+       "low"
+      ]
+     },
+     {
+      "args": [
+       "Any light is fine"
+      ],
+      "want": [
+       "sun",
+       "bright",
+       "low"
+      ]
+     },
+     {
+      "args": [
+       "morning sun only"
+      ],
+      "want": [
+       "bright"
+      ]
+     },
+     {
+      "args": [
+       "grows well"
+      ],
+      "want": []
+     }
+    ]
+   },
+   "pass": "examples"
+  },
+  {
+   "id": "water",
+   "kind": "write",
+   "title": "Read the water notes",
+   "file": "plants.py",
+   "at": 1,
+   "body": "<b>The problem.</b> A customer who travels needs a plant that drinks little. The adviser does not know which those are.",
+   "ask": "Make <code>clean_water</code> turn a note into <code>low</code>, <code>medium</code> or <code>high</code>.",
+   "gets": "a note, like <code>\"once in 10 days\"</code>",
+   "gives": "one word: <code>\"low\"</code>, <code>\"medium\"</code>, <code>\"high\"</code>, or <code>\"\"</code> when the note does not say",
+   "approach": [
+    "Make the note tidy and small letters.",
+    "<code>daily</code> or <code>every day</code> is high.",
+    "<code>twice a week</code>, <code>alternate day</code> or <code>topsoil</code> is medium.",
+    "<code>once a week</code>, <code>weekly</code>, <code>10 days</code> or <code>dry out</code> is low. Otherwise return an empty string."
+   ],
+   "where": "<code>plants.py</code>, the function <code>clean_water</code>.",
+   "done": "every row of the Try it table is green.",
+   "hints": [
+    "Check the thirstiest first, and return as soon as one matches.",
+    "Use <code>if \"daily\" in t or \"every day\" in t: return \"high\"</code>, then two more ifs like it.",
+    "Nearly there:  if \"once a week\" in t or \"weekly\" in t or \"10 days\" in t or \"dry out\" in t: return ____"
+   ],
+   "answer": {
+    "code": "def clean_water(note):\n    \"\"\"How much water: 'low' (about once a week), 'medium' (two or three times a week), 'high' (every day). '' if unsaid.\"\"\"\n    t = tidy(note).lower()\n    if \"daily\" in t or \"every day\" in t:\n        return \"high\"\n    if \"twice a week\" in t or \"alternate day\" in t or \"topsoil\" in t:\n        return \"medium\"\n    if \"once a week\" in t or \"weekly\" in t or \"10 days\" in t or \"dry out\" in t:\n        return \"low\"\n    return \"\"",
+    "why": "Each group of phrases means one level. Returning at the first match keeps it simple, and a note that matches nothing gives an empty string, which the adviser reports as 'our records do not say'."
+   },
+   "well_done": "Water is one of three words now.",
+   "examples": {
+    "call": "plants:clean_water",
+    "cases": [
+     {
+      "args": [
+       "daily"
+      ],
+      "want": "high"
+     },
+     {
+      "args": [
+       "water every day"
+      ],
+      "want": "high"
+     },
+     {
+      "args": [
+       "twice a week"
+      ],
+      "want": "medium"
+     },
+     {
+      "args": [
+       "when topsoil is dry"
+      ],
+      "want": "medium"
+     },
+     {
+      "args": [
+       "once in 10 days"
+      ],
+      "want": "low"
+     },
+     {
+      "args": [
+       "let it dry out fully"
+      ],
+      "want": "low"
+     },
+     {
+      "args": [
+       "ask Selvam"
+      ],
+      "want": ""
+     }
+    ]
+   },
+   "pass": "examples"
+  },
+  {
+   "id": "pets",
+   "kind": "write",
+   "title": "Say safe only when the note says safe",
+   "file": "plants.py",
+   "at": 1,
+   "body": "<b>The problem.</b> This is the dangerous one. If the adviser calls a poisonous plant safe, a cat or a child can be hurt. <code>not pet safe</code> contains the words <code>pet safe</code>.",
+   "ask": "Make <code>clean_pets</code> give <code>yes</code> only for notes that clearly say safe, <code>no</code> for any danger, and <code>unknown</code> for everything else.",
+   "gets": "a note, like <code>\"SAFE FOR PETS AND KIDS\"</code>, <code>\"thorns! keep away from kids\"</code> or <code>\"safe?\"</code>",
+   "gives": "<code>\"yes\"</code>, <code>\"no\"</code> or <code>\"unknown\"</code>",
+   "approach": [
+    "Make two lists above the function: <code>SAFE_NOTES</code>, the whole notes that mean yes, and <code>DANGER</code>, the words that mean no. Keep each list on one line.",
+    "A note is yes only when the <b>whole</b> tidy note is in <code>SAFE_NOTES</code>: not when it only contains the word safe.",
+    "Otherwise, if any danger word is inside the note, it is no.",
+    "Anything else is unknown: <code>safe?</code>, <code>safe for dogs?</code> (what about cats?), <code>ask Meena</code>, or nothing."
+   ],
+   "where": "<code>plants.py</code>: two new lists above <code>clean_pets</code>, and the function itself.",
+   "done": "every row of the Try it table is green.",
+   "hints": [
+    "Which is safer to get wrong: saying a safe plant is unknown, or saying a poisonous plant is safe?",
+    "<code>if t in SAFE_NOTES</code> compares the whole note. <code>any(word in t for word in DANGER)</code> looks inside it.",
+    "Nearly there: fill SAFE_NOTES with the wordings in <code>data/plants_raw.csv</code> that clearly say safe, and DANGER with the words that show harm in the other notes. Then: yes if t is in the first, no if any of the second is in t, else ____."
+   ],
+   "answer": {
+    "code": "SAFE_NOTES = [\"safe\", \"pet safe\", \"safe for pets and kids\", \"safe for pets and children\", \"non-toxic\"]\nDANGER = [\"toxic\", \"poison\", \"not safe\", \"not pet safe\", \"unsafe\", \"keep away\", \"thorn\", \"spine\", \"irritat\", \"sick\", \"harm\"]\n\n\ndef clean_pets(note):\n    \"\"\"Is it safe for pets and children? 'yes' only when the note clearly says so, 'no' for any danger, else 'unknown'.\"\"\"\n    t = tidy(note).lower()\n    if t in SAFE_NOTES:\n        return \"yes\"\n    if any(word in t for word in DANGER):\n        return \"no\"\n    return \"unknown\"",
+    "why": "Saying yes needs the whole note to be one of your known safe sentences, so a question mark or 'for dogs only' cannot slip through. 'non-toxic' is checked for yes before the word toxic is searched for. Everything unclear stays unknown."
+   },
+   "well_done": "Your adviser now says safe only when a person wrote safe.",
+   "examples": {
+    "call": "plants:clean_pets",
+    "cases": [
+     {
+      "args": [
+       "safe"
+      ],
+      "want": "yes"
+     },
+     {
+      "args": [
+       "SAFE FOR PETS AND KIDS"
+      ],
+      "want": "yes"
+     },
+     {
+      "args": [
+       "non-toxic"
+      ],
+      "want": "yes"
+     },
+     {
+      "args": [
+       "not pet safe"
+      ],
+      "want": "no"
+     },
+     {
+      "args": [
+       "toxic to cats and dogs"
+      ],
+      "want": "no"
+     },
+     {
+      "args": [
+       "thorns! keep away from kids"
+      ],
+      "want": "no"
+     },
+     {
+      "args": [
+       "safe?"
+      ],
+      "want": "unknown"
+     },
+     {
+      "args": [
+       "safe for dogs?"
+      ],
+      "want": "unknown"
+     },
+     {
+      "args": [
+       ""
+      ],
+      "want": "unknown"
+     }
+    ]
+   },
+   "pass": "examples"
+  },
+  {
+   "id": "rows",
+   "kind": "write",
+   "title": "Skip empty and repeated rows",
+   "file": "plants.py",
+   "at": 1,
+   "body": "<b>The problem.</b> Ask for <code>TG-117</code> and the adviser asks which of two Rama Tulsis you mean. It also reads the empty row as a plant.",
+   "ask": "Make <code>load_plants</code> skip empty rows, and skip a plant it has already added.",
+   "gets": "the rows of <code>data/plants_raw.csv</code>, with one empty row and one repeated row",
+   "gives": "a list of 38 clean plants, each one once",
+   "approach": [
+    "Before the loop, make an empty list for the plants and an empty set for the codes you have seen.",
+    "Go through the rows. If the row's code is empty, skip it with <code>continue</code>.",
+    "Turn the row into a plant with <code>plant_from(row)</code>. If its code is already in your set, skip it too.",
+    "Otherwise add its code to the set and the plant to the list. After the loop, return the list."
+   ],
+   "where": "<code>plants.py</code>, the function <code>load_plants</code>. Keep its first lines, which read the file.",
+   "done": "all 10 customers are happy.",
+   "hints": [
+    "Which kind of collection is good at answering 'have I seen this before?'",
+    "Loop over rows: skip an empty code, skip a code already in the set, otherwise append and add.",
+    "Nearly there:  if not tidy(row[\"code\"]): continue  ,  plant = plant_from(row)  ,  if plant[\"code\"] in seen: ____"
+   ],
+   "answer": {
+    "code": "def load_plants(path=RAW):\n    \"\"\"Every plant in the file, cleaned.\"\"\"\n    with open(path, encoding=\"utf-8\", newline=\"\") as f:\n        rows = list(csv.DictReader(f))\n    plants, seen = [], set()\n    for row in rows:\n        if not tidy(row[\"code\"]):\n            continue\n        plant = plant_from(row)\n        if plant[\"code\"] in seen:\n            continue\n        seen.add(plant[\"code\"])\n        plants.append(plant)\n    return plants",
+    "why": "A set answers 'have I seen this code?' at once. The code is compared after cleaning, so tg-117 and TG117 are the same plant."
+   },
+   "well_done": "One clean list: 38 plants, each once.",
+   "goal": 10
+  },
+  {
+   "id": "commit",
+   "kind": "git",
+   "git": "committed",
+   "title": "Commit your change",
+   "body": "Type these in your second terminal:",
+   "cmd": "git add .\ngit commit -m \"Clean the nursery's plant list\""
+  },
+  {
+   "id": "push",
+   "kind": "git",
+   "git": "pushed",
+   "title": "Send it to GitHub",
+   "body": "Push, and your checks start on GitHub.",
+   "cmd": "git push"
+  }
+ ]
+}
