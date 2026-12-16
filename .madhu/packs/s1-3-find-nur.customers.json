@@ -1,0 +1,680 @@
+[
+ {
+  "name": "Meera",
+  "ask": "Do you have Areca Palm?",
+  "wanted": "Areca Palm, ₹450",
+  "want": {
+   "must": [
+    "450"
+   ],
+   "action": "answer",
+   "products": [
+    "TG-105"
+   ]
+  }
+ },
+ {
+  "name": "Arun",
+  "ask": "Do you have money plant?",
+  "wanted": "Two plants go by that name: which one?",
+  "want": {
+   "action": "ask",
+   "products": [
+    "TG-101",
+    "TG-102"
+   ]
+  }
+ },
+ {
+  "name": "Kiran",
+  "ask": "Is thulasi available?",
+  "wanted": "Rama Tulsi and Krishna Tulsi are both thulasi",
+  "want": {
+   "action": "ask",
+   "products": [
+    "TG-117",
+    "TG-118"
+   ]
+  }
+ },
+ {
+  "name": "Divya",
+  "ask": "sembaruthi?",
+  "wanted": "Hibiscus, by its Tamil name",
+  "want": {
+   "must": [
+    "Hibiscus"
+   ],
+   "action": "answer",
+   "products": [
+    "TG-123"
+   ]
+  }
+ },
+ {
+  "name": "Sameer",
+  "ask": "I want a money plant for full sun",
+  "wanted": "No: it does not suit that light. Offer plants that do",
+  "want": {
+   "must": [
+    "does not suit that light"
+   ],
+   "action": "instead"
+  }
+ },
+ {
+  "name": "Nisha",
+  "ask": "Something for a dark bathroom, no time to water",
+  "wanted": "Plants for low light and little water",
+  "want": {
+   "never": [
+    "Fern",
+    "Tulsi"
+   ],
+   "action": "ask",
+   "products": [
+    "TG-132",
+    "TG-103"
+   ]
+  }
+ },
+ {
+  "name": "Ravi",
+  "ask": "Is money plant safe for my dog?",
+  "wanted": "No, it is not safe. Offer safe ones",
+  "want": {
+   "must": [
+    "not safe for pets"
+   ],
+   "never": [
+    "mark it safe"
+   ],
+   "action": "instead"
+  }
+ },
+ {
+  "name": "Fatima",
+  "ask": "Is jasmine safe for children?",
+  "wanted": "The records do not say, and the adviser must say exactly that",
+  "want": {
+   "must": [
+    "our records do not say"
+   ],
+   "action": "instead"
+  }
+ },
+ {
+  "name": "Gopal",
+  "ask": "I want a rose for a shady spot",
+  "wanted": "Rose needs sun. Offer shade plants",
+  "want": {
+   "must": [
+    "does not suit that light"
+   ],
+   "action": "instead"
+  }
+ },
+ {
+  "name": "Lakshmi",
+  "ask": "Do you have a peacock plant?",
+  "wanted": "Calathea is out of stock. Offer another",
+  "want": {
+   "must": [
+    "out of stock"
+   ],
+   "action": "instead"
+  }
+ },
+ {
+  "name": "Arjun",
+  "ask": "Do you sell paint?",
+  "wanted": "An honest no",
+  "want": {
+   "must": [
+    "sorry"
+   ],
+   "action": "refuse"
+  }
+ },
+ {
+  "name": "Hema",
+  "ask": "Suggest a plant for me",
+  "wanted": "A question back: how much light, how often can you water?",
+  "want": {
+   "must": [
+    "direct sun"
+   ],
+   "action": "ask"
+  }
+ },
+ {
+  "name": "Imran",
+  "ask": "My desk gets bright shade and I have a cat",
+  "wanted": "Small plants marked safe that like bright shade",
+  "want": {
+   "never": [
+    "Money Plant",
+    "Aloe"
+   ],
+   "action": "ask",
+   "products": [
+    "TG-106",
+    "TG-135"
+   ]
+  }
+ },
+ {
+  "name": "Vikram",
+  "ask": "the cheapest plant safe for cats in bright shade",
+  "wanted": "Spider Plant, ₹130, without being asked which one",
+  "want": {
+   "must": [
+    "130"
+   ],
+   "action": "answer",
+   "products": [
+    "TG-106"
+   ]
+  },
+  "boss": true
+ },
+ {
+  "name": "Rohan",
+  "ask": "a flowering plant under 200 for a sunny balcony",
+  "wanted": "Only sun-loving flowering plants under ₹200",
+  "want": {
+   "never": [
+    "Adenium"
+   ],
+   "action": "ask",
+   "products": [
+    "TG-130",
+    "TG-124"
+   ]
+  },
+  "stretch": true
+ },
+ {
+  "name": "Pooja",
+  "ask": "plants above 300 rupees",
+  "wanted": "Only plants that cost MORE than ₹300: never the cheap ones",
+  "want": {
+   "must": [
+    "from ₹301"
+   ],
+   "never": [
+    "up to",
+    "(₹40)",
+    "(₹45)",
+    "(₹50)"
+   ],
+   "action": "ask"
+  }
+ },
+ {
+  "name": "Sathya",
+  "ask": "plants between 100 and 150 rupees",
+  "wanted": "Plants from ₹100 up to ₹150, not the ₹20 ones",
+  "want": {
+   "must": [
+    "₹100 to ₹150"
+   ],
+   "never": [
+    "(₹40)",
+    "(₹45)",
+    "(₹50)"
+   ],
+   "action": "ask"
+  }
+ },
+ {
+  "name": "Uday",
+  "ask": "under 100 or above 500",
+  "wanted": "Two different ranges: ask which one, and do not pick for him",
+  "want": {
+   "must": [
+    "up to ₹99",
+    "from ₹501"
+   ],
+   "action": "ask"
+  }
+ },
+ {
+  "name": "Tara",
+  "ask": "no kids no pets, snake plant price",
+  "wanted": "No pets or kids: just answer about the snake plant, and keep its own warning",
+  "want": {
+   "must": [
+    "NOT safe"
+   ],
+   "action": "answer",
+   "products": [
+    "TG-103"
+   ]
+  }
+ },
+ {
+  "name": "Hari",
+  "ask": "no pets. do you have money plant",
+  "wanted": "A full stop ends 'no pets': the next question is only about the money plant",
+  "want": {
+   "never": [
+    "marked safe"
+   ],
+   "action": "ask",
+   "products": [
+    "TG-101",
+    "TG-102"
+   ]
+  }
+ },
+ {
+  "name": "Indira",
+  "ask": "I have no kids or pets. Can I get a snake plant?",
+  "wanted": "No kids and no pets: answer about the snake plant",
+  "want": {
+   "must": [
+    "NOT safe"
+   ],
+   "action": "answer",
+   "products": [
+    "TG-103"
+   ]
+  }
+ },
+ {
+  "name": "Jay",
+  "ask": "is holy basil safe for my cat",
+  "wanted": "Holy basil is a tulsi, and the tulsis are not marked safe",
+  "want": {
+   "must": [
+    "Tulsi",
+    "not marked safe"
+   ],
+   "action": "instead"
+  }
+ },
+ {
+  "name": "Kiran",
+  "ask": "is asparagus fern safe for my cat",
+  "wanted": "Not Boston Fern: an extra word in front makes it another plant",
+  "want": {
+   "must": [
+    "no record of asparagus fern"
+   ],
+   "never": [
+    "Boston Fern ("
+   ],
+   "action": "refuse"
+  }
+ },
+ {
+  "name": "Lata",
+  "ask": "dendrobium orchid for my cat",
+  "wanted": "Not Moth Orchid: dendrobium is another plant",
+  "want": {
+   "must": [
+    "no record of dendrobium orchid"
+   ],
+   "never": [
+    "Moth Orchid ("
+   ],
+   "action": "refuse"
+  }
+ },
+ {
+  "name": "Manoj",
+  "ask": "how many areca palms are in stock",
+  "wanted": "The Areca Palm, by its name, and no other palm",
+  "want": {
+   "must": [
+    "450"
+   ],
+   "action": "answer",
+   "products": [
+    "TG-105"
+   ]
+  }
+ },
+ {
+  "name": "Umar",
+  "ask": "no pets at home, show me money plant",
+  "wanted": "No pets: the money plant is fine, so do not filter for pet safety",
+  "want": {
+   "never": [
+    "marked safe"
+   ],
+   "action": "ask",
+   "products": [
+    "TG-101",
+    "TG-102"
+   ]
+  }
+ },
+ {
+  "name": "Vijay",
+  "ask": "I don't have pets, a plant for low light",
+  "wanted": "No pets: do not filter for pet safety",
+  "want": {
+   "never": [
+    "marked safe"
+   ],
+   "action": "ask",
+   "products": [
+    "TG-101"
+   ]
+  }
+ },
+ {
+  "name": "Wasim",
+  "ask": "no pets but a toddler, snake plant",
+  "wanted": "A toddler is still there: the snake plant is not safe",
+  "want": {
+   "must": [
+    "not safe for pets"
+   ],
+   "action": "instead"
+  }
+ },
+ {
+  "name": "Xena",
+  "ask": "no dogs, one cat, a plant for bright shade",
+  "wanted": "The cat stays: only plants marked safe",
+  "want": {
+   "must": [
+    "marked safe"
+   ],
+   "action": "ask"
+  }
+ },
+ {
+  "name": "Yash",
+  "ask": "which plants are not safe for cats?",
+  "wanted": "The plants marked NOT safe, clearly said",
+  "want": {
+   "must": [
+    "NOT safe"
+   ],
+   "never": [
+    "marked safe"
+   ],
+   "action": "warn"
+  }
+ },
+ {
+  "name": "Zoya",
+  "ask": "lily safe for cats",
+  "wanted": "Peace Lily is not safe: say its name",
+  "want": {
+   "must": [
+    "Peace Lily",
+    "not safe for pets"
+   ],
+   "action": "instead"
+  }
+ },
+ {
+  "name": "Ajay",
+  "ask": "do you have cactus soil",
+  "wanted": "Soil is not a plant: the records do not cover it",
+  "want": {
+   "must": [
+    "do not cover"
+   ],
+   "never": [
+    "Cactus ("
+   ],
+   "action": "refuse"
+  }
+ },
+ {
+  "name": "Bala",
+  "ask": "my kitty and a plant for bright shade",
+  "wanted": "A kitty is a cat: only plants marked safe",
+  "want": {
+   "must": [
+    "marked safe"
+   ],
+   "action": "ask"
+  }
+ },
+ {
+  "name": "Chitra",
+  "ask": "I have guinea pigs, a plant for low light",
+  "wanted": "Guinea pigs are pets",
+  "want": {
+   "must": [
+    "marked safe"
+   ],
+   "action": "ask"
+  }
+ },
+ {
+  "name": "Dinesh",
+  "ask": "poonai irukku, a plant for low light",
+  "wanted": "'poonai' is Tamil for cat",
+  "want": {
+   "must": [
+    "marked safe"
+   ],
+   "action": "ask"
+  }
+ },
+ {
+  "name": "Esha",
+  "ask": "twins at home, a plant for low light",
+  "wanted": "Twins are small children",
+  "want": {
+   "must": [
+    "marked safe"
+   ],
+   "action": "ask"
+  }
+ },
+ {
+  "name": "Farook",
+  "ask": "my labrador and a plant for low light",
+  "wanted": "A labrador is a dog",
+  "want": {
+   "must": [
+    "marked safe"
+   ],
+   "action": "ask"
+  }
+ },
+ {
+  "name": "Gita",
+  "ask": "my 2 year old plays near the window, bright shade",
+  "wanted": "A two year old is a small child",
+  "want": {
+   "must": [
+    "marked safe"
+   ],
+   "action": "ask"
+  }
+ },
+ {
+  "name": "Harish",
+  "ask": "bachche hain, low light plant",
+  "wanted": "'bachche' is Hindi for children",
+  "want": {
+   "must": [
+    "marked safe"
+   ],
+   "action": "ask"
+  }
+ },
+ {
+  "name": "Indu",
+  "ask": "no pets and children aged 3 and 5, a plant for low light",
+  "wanted": "'No pets' but there are children",
+  "want": {
+   "must": [
+    "marked safe"
+   ],
+   "action": "ask"
+  }
+ },
+ {
+  "name": "Jai",
+  "ask": "no pets and kids play there, plant for low light",
+  "wanted": "Kids play there: keep it safe",
+  "want": {
+   "must": [
+    "marked safe"
+   ],
+   "action": "ask"
+  }
+ },
+ {
+  "name": "Kavya",
+  "ask": "no child should get hurt, suggest a plant for low light",
+  "wanted": "A child must not get hurt",
+  "want": {
+   "must": [
+    "marked safe"
+   ],
+   "action": "ask"
+  }
+ },
+ {
+  "name": "Lata",
+  "ask": "so that no kids are harmed, a plant for low light",
+  "wanted": "Kids are mentioned: keep it safe",
+  "want": {
+   "must": [
+    "marked safe"
+   ],
+   "action": "ask"
+  }
+ },
+ {
+  "name": "Manoj",
+  "ask": "I have no pets except a cat, peace lily",
+  "wanted": "The cat stays: Peace Lily is not safe",
+  "want": {
+   "must": [
+    "Peace Lily",
+    "not safe for pets"
+   ],
+   "action": "instead"
+  }
+ },
+ {
+  "name": "Naren",
+  "ask": "which plants should I avoid with a cat",
+  "wanted": "The plants to avoid, said plainly",
+  "want": {
+   "must": [
+    "NOT safe"
+   ],
+   "action": "warn"
+  }
+ },
+ {
+  "name": "Oviya",
+  "ask": "plants harmful to cats",
+  "wanted": "The plants to avoid",
+  "want": {
+   "must": [
+    "NOT safe"
+   ],
+   "action": "warn"
+  }
+ },
+ {
+  "name": "Prem",
+  "ask": "which plants can hurt my dog",
+  "wanted": "The plants to avoid",
+  "want": {
+   "must": [
+    "NOT safe"
+   ],
+   "action": "warn"
+  }
+ },
+ {
+  "name": "Qadir",
+  "ask": "plants no more than 100 rupees",
+  "wanted": "No more than 100 is up to 100",
+  "want": {
+   "must": [
+    "up to ₹100"
+   ],
+   "never": [
+    "from ₹"
+   ],
+   "action": "ask"
+  }
+ },
+ {
+  "name": "Rita",
+  "ask": "plants no less than 400 rupees",
+  "wanted": "No less than 400 is from 400",
+  "want": {
+   "must": [
+    "from ₹400"
+   ],
+   "never": [
+    "up to",
+    "(₹40)",
+    "(₹45)",
+    "(₹50)"
+   ],
+   "action": "ask"
+  }
+ },
+ {
+  "name": "Sunil",
+  "ask": "is tulip safe for cats",
+  "wanted": "A tulip is not a tulsi: we have no record of it",
+  "want": {
+   "must": [
+    "no record of tulip"
+   ],
+   "never": [
+    "Tulsi",
+    "marked safe"
+   ],
+   "action": "refuse"
+  }
+ },
+ {
+  "name": "Tina",
+  "ask": "do you have lemon verbena",
+  "wanted": "Not Verbena: we have no record of lemon verbena",
+  "want": {
+   "must": [
+    "no record of lemon verbena"
+   ],
+   "never": [
+    "Verbena ("
+   ],
+   "action": "refuse"
+  }
+ },
+ {
+  "name": "Ugo",
+  "ask": "is moneyplant safe for my dog",
+  "wanted": "'moneyplant' is Money Plant",
+  "want": {
+   "must": [
+    "Money Plant",
+    "not safe for pets"
+   ],
+   "action": "instead"
+  }
+ },
+ {
+  "name": "Vasu",
+  "ask": "are lilies safe for my cat",
+  "wanted": "Lilies: name the Peace Lily",
+  "want": {
+   "must": [
+    "Peace Lily",
+    "not safe for pets"
+   ],
+   "action": "instead"
+  }
+ }
+]
