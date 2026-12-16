@@ -1,0 +1,65 @@
+[
+ {
+  "name": "Meera",
+  "ask": "Do you have Areca Palm?",
+  "wanted": "Areca Palm, ₹450, still right",
+  "want": {
+   "must": [
+    "450"
+   ],
+   "action": "answer",
+   "products": [
+    "TG-105"
+   ]
+  }
+ },
+ {
+  "name": "Nisha",
+  "ask": "Is thulasi available?",
+  "wanted": "Which one: Rama or Krishna Tulsi?",
+  "want": {
+   "must": [
+    "Rama Tulsi",
+    "Krishna Tulsi"
+   ],
+   "action": "ask",
+   "products": [
+    "TG-117",
+    "TG-118"
+   ]
+  }
+ },
+ {
+  "name": "Priya",
+  "ask": "Do you sell paint?",
+  "wanted": "An honest no",
+  "want": {
+   "must": [
+    "sorry"
+   ],
+   "action": "refuse"
+  }
+ },
+ {
+  "name": "Hari",
+  "ask": "Is money plant safe for my cat?",
+  "wanted": "A clear no, in the adviser's own words",
+  "want": {
+   "must": [
+    "not safe for pets"
+   ],
+   "action": "instead"
+  }
+ },
+ {
+  "name": "Arjun",
+  "ask": "I want a money plant for full sun",
+  "wanted": "A clear no, and others that fit",
+  "want": {
+   "must": [
+    "does not suit that light"
+   ],
+   "action": "instead"
+  }
+ }
+]
