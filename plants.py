@@ -53,21 +53,44 @@ def clean_size(note):
 
 def clean_light(note):
     """Where the plant does well, as a list from 'sun', 'bright' (bright shade) and 'low' (low light). [] if unsaid."""
-    return []
+    t = tidy(note).lower()
+    t = t.replace("no direct sun", "").replace("no full sun", "")
+    if "any light" in t:
+        return ["sun", "bright", "low"]
+    spots = []
+    if any(words in t for words in ("full sun", "direct sun", "sun lover")):
+        spots.append("sun")
+    if any(words in t for words in ("bright", "morning sun", "window")):
+        spots.append("bright")
+    if "low light" in t:
+        spots.append("low")
+    return spots
 
 
 def clean_water(note):
     """How much water: 'low' (about once a week), 'medium' (two or three times a week), 'high' (every day). '' if unsaid."""
+    t = tidy(note).lower()
+    if any(words in t for words in ("daily", "every day")):
+        return "high"
+    if any(words in t for words in ("twice a week", "alternate day", "topsoil")):
+        return "medium"
+    if any(words in t for words in ("once a week", "weekly", "10 days", "dry out")):
+        return "low"
     return ""
 
 
 # the notes that mean safe, and the words that mean danger: you fill these in Sprint 1
-SAFE_NOTES = []
-DANGER = []
+SAFE_NOTES = ["safe", "pet safe", "safe for pets and kids", "non-toxic"]
+DANGER = ["not pet safe", "not safe", "unsafe", "toxic", "poison", "keep away", "thorn", "spine", "irritate"]
 
 
 def clean_pets(note):
     """Is it safe for pets and children? 'yes' only when the note clearly says so, 'no' for any danger, else 'unknown'."""
+    t = tidy(note).lower()
+    if t in SAFE_NOTES:
+        return "yes"
+    if any(word in t for word in DANGER):
+        return "no"
     return "unknown"
 
 
@@ -91,4 +114,14 @@ def load_plants(path=RAW):
     """Every plant in the file, cleaned."""
     with open(path, encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
-    return [plant_from(row) for row in rows]
+    plants = []
+    seen = set()
+    for row in rows:
+        if not tidy(row["code"]):
+            continue
+        plant = plant_from(row)
+        if plant["code"] in seen:
+            continue
+        seen.add(plant["code"])
+        plants.append(plant)
+    return plants
