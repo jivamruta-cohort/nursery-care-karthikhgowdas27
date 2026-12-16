@@ -1,0 +1,42 @@
+[
+ {
+  "name": "Priya",
+  "ask": "hi",
+  "wanted": "A hello that says the adviser's own name and that it works for Thulir Gardens",
+  "want": {
+   "must": [
+    "Thulir"
+   ],
+   "never": [
+    "starter"
+   ],
+   "action": "greet"
+  }
+ },
+ {
+  "name": "Arun",
+  "ask": "Hello!",
+  "wanted": "To know which nursery this is",
+  "want": {
+   "must": [
+    "Thulir"
+   ],
+   "never": [
+    "starter"
+   ]
+  }
+ },
+ {
+  "name": "Meena",
+  "ask": "Who are you?",
+  "wanted": "The adviser's name, and Thulir Gardens",
+  "want": {
+   "must": [
+    "Thulir"
+   ],
+   "never": [
+    "starter"
+   ]
+  }
+ }
+]
