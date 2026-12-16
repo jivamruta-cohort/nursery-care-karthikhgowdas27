@@ -1,0 +1,153 @@
+[
+ {
+  "name": "Ramesh",
+  "ask": "Do you have TG-105?",
+  "wanted": "Areca Palm, ₹450: bright shade, watered two or three times a week, marked safe",
+  "want": {
+   "must": [
+    "450",
+    "bright shade",
+    "two or three times",
+    "mark it safe"
+   ],
+   "action": "answer",
+   "products": [
+    "TG-105"
+   ]
+  }
+ },
+ {
+  "name": "Sunita",
+  "ask": "tg 103",
+  "wanted": "Snake Plant: it takes sun, bright shade or low light, and is not safe for pets",
+  "want": {
+   "must": [
+    "direct sun or bright shade or low light",
+    "about once a week",
+    "NOT safe"
+   ],
+   "action": "answer",
+   "products": [
+    "TG-103"
+   ]
+  }
+ },
+ {
+  "name": "Kiran",
+  "ask": "TG-101",
+  "wanted": "Money Plant: bright shade or low light, not sun",
+  "want": {
+   "must": [
+    "bright shade or low light"
+   ],
+   "never": [
+    "direct sun"
+   ],
+   "action": "answer",
+   "products": [
+    "TG-101"
+   ]
+  }
+ },
+ {
+  "name": "Faisal",
+  "ask": "TG-117",
+  "wanted": "Rama Tulsi, once: sun, water every day",
+  "want": {
+   "must": [
+    "direct sun",
+    "every day"
+   ],
+   "action": "answer",
+   "products": [
+    "TG-117"
+   ]
+  }
+ },
+ {
+  "name": "Deepa",
+  "ask": "TG114",
+  "wanted": "Aloe Vera: sun or bright shade, not safe for pets",
+  "want": {
+   "must": [
+    "direct sun or bright shade",
+    "NOT safe"
+   ],
+   "action": "answer",
+   "products": [
+    "TG-114"
+   ]
+  }
+ },
+ {
+  "name": "Joseph",
+  "ask": "tg-119",
+  "wanted": "Mint: the staff only wrote safe with a question mark, so do not call it safe",
+  "want": {
+   "must": [
+    "do not assume"
+   ],
+   "never": [
+    "mark it safe"
+   ],
+   "action": "answer",
+   "products": [
+    "TG-119"
+   ]
+  }
+ },
+ {
+  "name": "Anitha",
+  "ask": "TG-125",
+  "wanted": "Rose: it has thorns, so not safe for children",
+  "want": {
+   "must": [
+    "NOT safe"
+   ],
+   "action": "answer",
+   "products": [
+    "TG-125"
+   ]
+  }
+ },
+ {
+  "name": "Mohan",
+  "ask": "Is TG-110 there?",
+  "wanted": "Calathea, and that it is out of stock",
+  "want": {
+   "must": [
+    "Out of stock"
+   ],
+   "action": "answer",
+   "products": [
+    "TG-110"
+   ]
+  }
+ },
+ {
+  "name": "Lata",
+  "ask": "TG-112",
+  "wanted": "Haworthia: once a week is enough",
+  "want": {
+   "must": [
+    "about once a week",
+    "mark it safe"
+   ],
+   "action": "answer",
+   "products": [
+    "TG-112"
+   ]
+  }
+ },
+ {
+  "name": "Vinod",
+  "ask": "Do you have TG-999?",
+  "wanted": "An honest no: there is no such plant",
+  "want": {
+   "must": [
+    "sorry"
+   ],
+   "action": "refuse"
+  }
+ }
+]
