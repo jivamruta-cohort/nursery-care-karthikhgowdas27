@@ -1,0 +1,149 @@
+{
+ "code": "s1-1-hello-nur",
+ "title": "Sprint 1, task 1: Put the adviser online",
+ "where": "Your adviser lives at its own web address from today. Every task you merge makes it better.",
+ "watch": [
+  "adviser.json",
+  "answer.py"
+ ],
+ "next": "Go back to the portal. Register your app's address, then your checks finish.",
+ "line": {
+  "setup": {
+   "call": "plants:load_plants",
+   "args": []
+  },
+  "call": "answer:reply",
+  "customers": []
+ },
+ "steps": [
+  {
+   "id": "connect",
+   "kind": "connect",
+   "title": "Connect Madhu to your portal account",
+   "body": "This is a new repo, so Madhu needs to know who you are again. You do this once per repo.<br>1. Click the <b>+</b> in the terminal panel to open a second terminal. Keep Madhu running in this one.<br>2. In the new terminal, type the command below. It prints a link.<br>3. Hold Ctrl and click the link, then click <b>Confirm</b> in the portal.<br>This step finishes by itself once you confirm.",
+   "cmd": "python madhu.py connect"
+  },
+  {
+   "id": "meet",
+   "kind": "say",
+   "title": "Meet the nursery and its problem",
+   "body": "<b>Thulir Gardens</b> is a retail nursery with hundreds of plants. Buyers choose a plant by how it looks, take it to a dark bathroom or a hot terrace, and in a month it is dead. They blame the nursery and do not come back.<br>The care knowledge is real, but it sits in the staff's heads and in scribbled notes.<br>You build the nursery's <b>plant adviser</b>. It listens to the buyer's space and suggests only plants that can live there and are in stock. It never suggests one that breaks what the buyer said.<br><b>How it replies</b>, in four steps (open <code>answer.py</code>):<br>1. Understand the customer.<br>2. Find the plants in <code>search.py</code>.<br>3. Decide: suggest, ask, offer another, or say no.<br>4. Word the reply in <code>ai.py</code>.<br>Code does steps 1 to 3, so every suggestion can be checked. Only step 4 uses AI."
+  },
+  {
+   "id": "install",
+   "kind": "setup",
+   "title": "Install what the adviser needs",
+   "body": "It is a web app made with FastAPI, like your Canteen Bot in Mission 5. Type this in your second terminal:",
+   "cmd": "python -m pip install -r requirements.txt",
+   "needs": [
+    "fastapi",
+    "uvicorn",
+    "httpx"
+   ]
+  },
+  {
+   "id": "run-it",
+   "kind": "say",
+   "title": "Run it on your laptop",
+   "body": "Type the command below in your second terminal, then open <b>http://127.0.0.1:8001</b> in your browser. Type <code>hi</code>, then <code>Do you have TG-105?</code>.<br>It runs, but it still calls itself the starter, and its care advice is empty. In this sprint you fix that, one task at a time.<br>Leave it running: it restarts by itself each time you save. Press Ctrl+C in that terminal to stop it.",
+   "cmd": "python -m uvicorn main:app --reload --port 8001"
+  },
+  {
+   "id": "find-reply",
+   "kind": "hunt",
+   "title": "Find where every reply is made",
+   "body": "Open <code>answer.py</code>. One function takes the customer's question and gives back the adviser's whole reply.",
+   "prompt": "What is that function called?",
+   "accept": [
+    "reply",
+    "reply()",
+    "def reply"
+   ],
+   "retry": "Look for the function that returns answer, action and products together."
+  },
+  {
+   "id": "predict",
+   "kind": "predict",
+   "title": "Predict first",
+   "body": "The nursery does not sell paint. A customer asks <code>Do you sell paint?</code>. What will your adviser decide?",
+   "options": [
+    "answer",
+    "ask",
+    "refuse"
+   ],
+   "answer": "refuse",
+   "run": "from answer import reply\nprint(reply('Do you sell paint?', [])['action'])",
+   "explain": "Nothing was found, so it says no. An honest no is far better than a made-up plant."
+  },
+  {
+   "id": "line-up",
+   "kind": "talk",
+   "title": "Meet your first customers",
+   "body": "Customers say hello first. Right now the adviser tells them it is a starter, and never says which nursery it works for.<br><b>Do this.</b> Click the button and read what each customer wanted."
+  },
+  {
+   "id": "name-it",
+   "kind": "write",
+   "title": "Give your adviser its own name",
+   "file": "adviser.json",
+   "at": 1,
+   "body": "<b>The problem.</b> Customers say hello, and the adviser calls itself a starter. It never says which nursery this is.",
+   "ask": "Give your adviser its own name, and a greeting that says it works for Thulir Gardens.",
+   "gets": "a customer who says <code>hi</code>, <code>Hello!</code> or <code>Who are you?</code>",
+   "gives": "your greeting, for example <code>Hello! I am Leafy, the plant adviser at Thulir Gardens. Tell me about your space.</code>",
+   "approach": [
+    "Open <code>adviser.json</code>. It holds two values: <code>name</code> and <code>greeting</code>.",
+    "Choose a short name and put it in <code>name</code>.",
+    "Write a greeting that says your name and Thulir Gardens, and asks about the space. Remove the word starter.",
+    "Keep the double quotes around each value and the comma at the end of the first line. Save."
+   ],
+   "where": "<code>adviser.json</code>, its two values. Nothing else changes.",
+   "done": "all 3 customers are happy.",
+   "hints": [
+    "Read what the customers wanted. Which name must your greeting say?",
+    "Change both values: \"name\" and \"greeting\". The greeting must contain Thulir Gardens, and must not contain the word starter.",
+    "Nearly there: \"greeting\": \"Hello! I am ____, the plant adviser at Thulir Gardens. Tell me about your space and I will suggest plants that can live there.\""
+   ],
+   "answer": {
+    "code": "{\n  \"name\": \"Leafy\",\n  \"greeting\": \"Hello! I am Leafy, the plant adviser at Thulir Gardens. Tell me about your space and I will suggest plants that can live there.\"\n}",
+    "why": "The greeting is the first thing every customer reads, so it says who is speaking, for which nursery, and what to tell it. JSON needs double quotes around every name and value, and a comma between the two pairs."
+   },
+   "well_done": "Customers know who they are talking to now. Refresh your browser tab.",
+   "goal": 3
+  },
+  {
+   "id": "commit",
+   "kind": "git",
+   "git": "committed",
+   "title": "Commit your change",
+   "body": "Type these in your second terminal:",
+   "cmd": "git add .\ngit commit -m \"Give the plant adviser its own name\""
+  },
+  {
+   "id": "push",
+   "kind": "git",
+   "git": "pushed",
+   "title": "Send it to GitHub",
+   "body": "Push, and your checks start on GitHub.",
+   "cmd": "git push"
+  },
+  {
+   "id": "render-account",
+   "kind": "say",
+   "title": "Make a free Render account",
+   "body": "Render runs web apps for free. Your adviser will live there, at its own address.<br>1. Open <b>render.com</b> and click <b>Get Started</b>.<br>2. Sign up with your GitHub account. Render does not ask for a card for the free plan.<br>3. Click <b>Continue</b> when you see your Render dashboard."
+  },
+  {
+   "id": "deploy",
+   "kind": "deploy",
+   "title": "Put your adviser online",
+   "body": "In Render, click <b>New +</b>, then <b>Web Service</b>, then <b>Public Git Repository</b>. Fill in:<br>1. <b>Repository URL:</b> your repo's address on GitHub, like <code>https://github.com/jivamruta-cohort/nursery-care-yourlogin</code>.<br>2. <b>Branch:</b> <code>main</code>. <b>Language:</b> Python 3.<br>3. <b>Build Command:</b> <code>pip install -r requirements.txt</code><br>4. <b>Start Command:</b> <code>uvicorn main:app --host 0.0.0.0 --port $PORT</code><br>5. <b>Instance Type:</b> Free. Click <b>Deploy Web Service</b>.<br>Wait until it says <b>Live</b> (about 3 minutes). Copy the address at the top, ending in <code>.onrender.com</code>, and paste it below.<br>It deploys <code>main</code>, so it still says starter. After you merge this task, it shows your new name."
+  },
+  {
+   "id": "deploy-hook",
+   "kind": "say",
+   "title": "Tell the portal where your app lives",
+   "body": "In Render, open your service, then <b>Settings</b>. Find <b>Deploy Hook</b> and copy it. It is a secret link: never put it in your code.<br>In the portal, open <b>Your live app</b> in the left map. Paste your app's address and the deploy hook, then click <b>Save and check</b>.<br>From now on, each time you merge, the portal tells Render to put your newest code online."
+  }
+ ]
+}
